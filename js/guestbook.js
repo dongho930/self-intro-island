@@ -2,7 +2,7 @@
  * 방명록 저장소
  * - 미리보기 모드: config.js가 비어 있으면 이 브라우저의 localStorage에만 저장합니다.
  * - AppSync 모드: config.js에 주소와 API 키가 있으면 AppSync(GraphQL)로 조회하고 저장합니다.
- *   (AppSync 쪽 스키마는 다음 단계에서 만듭니다. 아래 쿼리 이름은 기획서 기준입니다.)
+ *   스키마와 리졸버는 docs/appsync-guide.md에 있습니다. (listMessages 조회, createMessage 작성)
  */
 (function () {
   'use strict';
@@ -17,6 +17,7 @@
     + ' listMessages(limit: $limit, nextToken: $nextToken) { items { id nickname message createdAt } nextToken } }';
   const M_CREATE = 'mutation CreateMessage($nickname: String!, $message: String!) {'
     + ' createMessage(nickname: $nickname, message: $message) { id nickname message createdAt } }';
+  const Q_COUNT = 'query CountMessages { countMessages }';
 
   async function gql(query, variables) {
     const res = await fetch(cfg.endpoint, {
@@ -62,9 +63,14 @@
     // 최신순으로 20개씩. { items, nextToken, total }
     async list(nextToken) {
       if (remote) {
-        const data = await gql(Q_LIST, { limit: PAGE, nextToken: nextToken || null });
+        // 전체 개수는 첫 페이지에서만 따로 묻습니다. 개수 조회가 실패해도 목록은 그대로 보여 줍니다.
+        const [data, count] = await Promise.all([
+          gql(Q_LIST, { limit: PAGE, nextToken: nextToken || null }),
+          nextToken ? null : gql(Q_COUNT).catch(() => null),
+        ]);
         const page = data.listMessages || { items: [], nextToken: null };
-        return { items: page.items || [], nextToken: page.nextToken || null, total: null };
+        const total = count && Number.isInteger(count.countMessages) ? count.countMessages : null;
+        return { items: page.items || [], nextToken: page.nextToken || null, total };
       }
       const all = readLocal().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
       const start = Number(nextToken) || 0;

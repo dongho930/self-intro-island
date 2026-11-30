@@ -5,7 +5,7 @@
  */
 window.APP_CONFIG = {
   guestbook: {
-    endpoint: '', // 예: https://xxxxxxxx.appsync-api.ap-northeast-2.amazonaws.com/graphql
-    apiKey: '', // 예: da2-xxxxxxxxxxxxxxxxxxxxxxxxxx
+    endpoint: 'https://cmv23oxaubhp7ozq33hrej5do4.appsync-api.ap-northeast-2.amazonaws.com/graphql', // 예: https://xxxxxxxx.appsync-api.ap-northeast-2.amazonaws.com/graphql
+    apiKey: 'da2-xgehh3w7izclziznvze7seykfm', // 예: da2-xxxxxxxxxxxxxxxxxxxxxxxxxx
   },
 };

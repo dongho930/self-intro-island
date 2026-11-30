@@ -258,7 +258,8 @@
         const page = await GB.list(nextToken);
         page.items.forEach((i) => list.append(entry(i)));
         nextToken = page.nextToken;
-        total = page.total;
+        // AppSync 모드는 첫 페이지에서만 전체 개수를 알려 주므로, "더 보기"로 받은 빈 값으로 지우지 않습니다.
+        if (page.total != null) total = page.total;
         more.hidden = !nextToken;
         empty.hidden = list.children.length > 0;
         showTotal();

@@ -57,7 +57,7 @@ images/           장소 장면 그림 6장, 집주인 얼굴, 링크 미리보�
 지금은 **미리보기 모드**입니다. 방명록이 글을 쓴 사람의 브라우저(localStorage)에만 저장되고, 다른 방문자에게는 보이지 않습니다.
 AppSync API를 만든 뒤 `js/config.js`에 GraphQL 주소와 API 키를 넣으면 모든 방문자가 같은 방명록을 보게 됩니다.
 코드가 기대하는 GraphQL 작업 이름은 기획서와 같은 `listMessages`(조회)와 `createMessage`(작성)입니다.
-AppSync 연결 부분은 아직 실제 API로 시험해 보지 않았습니다.
+DynamoDB 테이블, 최소 권한 IAM 역할, AppSync 스키마와 리졸버를 만드는 순서는 [docs/appsync-guide.md](docs/appsync-guide.md)에 있습니다.
 
 ## S3에 올릴 파일
 
